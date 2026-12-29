@@ -37,6 +37,6 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+app.listen(5000, () => {
+  console.log("server start on Port : 5000");
+})

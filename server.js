@@ -21,13 +21,21 @@ app.use(express.json());
 // Routes
 app.use("/api/email", emailRoutes);
 
-// Server
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on port ${PORT}`);
-});
-// const PORT ="https://mailer-frontend-mocha.vercel.app/";
+//const allowedOrigins = ['http://localhost:5173', 'http://localhost:5174'];
+//versel frontend url
+ const allowedOrigins = 'https://mailer-frontend-mocha.vercel.app/';
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true // only if you're using cookies or sessions,
+};
+app.use(cors(corsOptions));
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
